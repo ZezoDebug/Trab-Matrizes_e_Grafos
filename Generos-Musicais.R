@@ -47,3 +47,56 @@ matriz_co
 diag(matriz_co)<-0
 
 matriz_co
+
+# instalando pacotes
+install.packages('igraph')
+library('igraph')
+
+grafo_inc<-graph_from_incidence_matrix(matriz_inc, directed = T, mode="out", weighted = T)
+
+grafo_sim <- graph_from_adjacency_matrix(matriz_sim, weighted = T, mode = "undirected")
+
+
+grafo_co <- graph_from_adjacency_matrix(matriz_co, weighted = T, mode = "undirected")
+
+#desenhando os grafos com a funcao plot
+plot(grafo_inc, edge.width=E(grafo_inc)$weight, edge.arrow.size=0.1)
+
+plot(grafo_sim, edge.width=E(grafo_sim)$weight)
+
+plot(grafo_co, edge.width=E(grafo_co)$weight)
+
+# métricas topológicas
+
+# V(grafo)
+# identifica as vértices"
+V(grafo_sim)
+
+# length(V(grafo))
+# obtem o número de vértices"
+length(V(grafo_sim))
+
+# identificando as ligações com "E()"
+E(grafo_sim)
+
+# ecount(grafo)
+# Conta o número total de arestas no grafo
+ecount(grafo_sim)
+
+# degree(grafo)
+# obtem os graus de vértice"
+degree(grafo_sim)
+
+# mean(degree(grafo))
+# Calcula o grau médio da rede (média dos valores retornados por degree())
+mean(degree(grafo_sim))
+
+# obtendo os pesos do grafo com "E()$weight"
+E(grafo_sim)$weight #pesos do grafo
+
+# mean(E(grafo)$weight)
+# Calcula a média dos pesos das arestas (força média das conexões)
+mean(E(grafo_sim)$weight)
+
+# obtendo a densidade da rede com a função "edge_density()"
+edge_density(grafo_sim, loops = FALSE)
